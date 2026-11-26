@@ -40,12 +40,40 @@ st.markdown("""
 :root {
     --paper: #F4F2EC;
     --paper-light: #FBFAF6;
+    --sidebar: #EBECE5;
     --ink: #27352D;
-    --muted: #788078;
+    --muted: #667166;
     --green: #49634F;
     --green-dark: #304638;
     --line: #E3E1D8;
-    --sand: #EAE5D8;
+    --surface-hover: #E8EDE5;
+    --button-text: #3E5544;
+    --button-border: #DDE1D7;
+    --button-hover-border: #AEBDAE;
+    --chat-copy: #39443B;
+    --chat-border: #D9DDD3;
+    --link: #49634F;
+    --metric-surface: #FBFAF6;
+}
+
+/* Streamlit adds data-theme to the active document/app for its selected theme. */
+[data-theme="dark"] {
+    --paper: #111914;
+    --paper-light: #1B2520;
+    --sidebar: #18221C;
+    --ink: #ECF2EA;
+    --muted: #B6C2B5;
+    --green: #A8C7A7;
+    --green-dark: #304638;
+    --line: #35443A;
+    --surface-hover: #29382E;
+    --button-text: #E3EEE1;
+    --button-border: #435548;
+    --button-hover-border: #78917A;
+    --chat-copy: #E2EAE0;
+    --chat-border: #435548;
+    --link: #B5D5B2;
+    --metric-surface: #1B2520;
 }
 
 .stApp {
@@ -61,8 +89,8 @@ st.markdown("""
 }
 
 section[data-testid="stSidebar"] {
-    background: #EBECE5;
-    border-right: 1px solid #DFE1D8;
+    background: var(--sidebar);
+    border-right: 1px solid var(--line);
 }
 
 section[data-testid="stSidebar"] > div {
@@ -94,7 +122,7 @@ section[data-testid="stSidebar"] > div {
 }
 
 .sidebar-note {
-    color: #788078;
+    color: var(--muted);
     font-size: 12px;
     line-height: 1.6;
     margin: 4px 0 22px 44px;
@@ -167,7 +195,7 @@ section[data-testid="stSidebar"] > div {
 }
 
 .section-eyebrow {
-    color: #7B857B;
+    color: var(--muted);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -176,7 +204,7 @@ section[data-testid="stSidebar"] > div {
 }
 
 .welcome-title {
-    color: #2E3C32;
+    color: var(--ink);
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 27px;
     line-height: 1.25;
@@ -184,7 +212,7 @@ section[data-testid="stSidebar"] > div {
 }
 
 .welcome-copy {
-    color: #788078;
+    color: var(--muted);
     font-size: 13px;
     line-height: 1.65;
     margin-bottom: 18px;
@@ -200,14 +228,14 @@ div[data-testid="stChatMessage"] {
 }
 
 div[data-testid="stChatMessage"] p {
-    color: #39443B;
+    color: var(--chat-copy);
     line-height: 1.7;
     font-size: 14px;
 }
 
 div[data-testid="stChatInput"] {
     background: var(--paper-light);
-    border: 1px solid #D9DDD3;
+    border: 1px solid var(--chat-border);
     border-radius: 10px;
     box-shadow: 0 5px 20px rgba(38, 50, 40, .045);
 }
@@ -218,9 +246,9 @@ div[data-testid="stChatInput"] textarea {
 }
 
 .stButton > button {
-    background: #FBFAF6;
-    color: #3E5544;
-    border: 1px solid #DDE1D7;
+    background: var(--paper-light);
+    color: var(--button-text);
+    border: 1px solid var(--button-border);
     border-radius: 8px;
     min-height: 43px;
     font-family: 'DM Sans', sans-serif;
@@ -230,9 +258,9 @@ div[data-testid="stChatInput"] textarea {
 }
 
 .stButton > button:hover {
-    background: #E8EDE5;
-    color: #304638;
-    border-color: #AEBDAE;
+    background: var(--surface-hover);
+    color: var(--ink);
+    border-color: var(--button-hover-border);
     transform: translateY(-1px);
 }
 
@@ -249,14 +277,14 @@ div[data-testid="stChatInput"] textarea {
 }
 
 div[data-testid="stMetric"] {
-    background: #FBFAF6;
+    background: var(--metric-surface);
     border: 1px solid var(--line);
     border-radius: 9px;
     padding: 13px 15px;
 }
 
 div[data-testid="stMetric"] label {
-    color: #788078;
+    color: var(--muted);
 }
 
 div[data-testid="stAlert"] {
@@ -269,7 +297,7 @@ hr {
 }
 
 a {
-    color: #49634F !important;
+    color: var(--link) !important;
     text-underline-offset: 3px;
 }
 
@@ -615,7 +643,7 @@ st.markdown("""
     justify-content:space-between;
     flex-wrap:wrap;
     gap:8px;
-    color:#899188;
+    color:var(--muted);
     font-family:'DM Sans',sans-serif;
     font-size:11px;">
     <span>THE CITY JOURNAL · A LITTLE CLOSER TO THE CITY</span>
