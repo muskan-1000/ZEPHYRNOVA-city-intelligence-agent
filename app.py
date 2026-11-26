@@ -56,26 +56,6 @@ st.markdown("""
     --metric-surface: #FBFAF6;
 }
 
-/* Streamlit adds data-theme to the active document/app for its selected theme. */
-[data-theme="dark"] {
-    --paper: #111914;
-    --paper-light: #1B2520;
-    --sidebar: #18221C;
-    --ink: #ECF2EA;
-    --muted: #B6C2B5;
-    --green: #A8C7A7;
-    --green-dark: #304638;
-    --line: #35443A;
-    --surface-hover: #29382E;
-    --button-text: #E3EEE1;
-    --button-border: #435548;
-    --button-hover-border: #78917A;
-    --chat-copy: #E2EAE0;
-    --chat-border: #435548;
-    --link: #B5D5B2;
-    --metric-surface: #1B2520;
-}
-
 .stApp {
     background: var(--paper);
     color: var(--ink);
@@ -327,6 +307,40 @@ footer {
     <div class="hero-meta"><span class="live-dot"></span> LIVE CITY BRIEFING &nbsp; · &nbsp; WEATHER & NEWS</div>
 </div>
 """, unsafe_allow_html=True)
+
+# Streamlit's selected theme is available in the per-session context. Inject
+# the matching palette after the base stylesheet so it overrides light tokens.
+try:
+    active_theme = st.context.theme.type
+except (AttributeError, RuntimeError):
+    active_theme = "light"
+
+if active_theme == "dark":
+    dark_palette = {
+        "paper": "#111914",
+        "paper-light": "#1B2520",
+        "sidebar": "#18221C",
+        "ink": "#ECF2EA",
+        "muted": "#B6C2B5",
+        "green": "#A8C7A7",
+        "green-dark": "#304638",
+        "line": "#35443A",
+        "surface-hover": "#29382E",
+        "button-text": "#E3EEE1",
+        "button-border": "#435548",
+        "button-hover-border": "#78917A",
+        "chat-copy": "#E2EAE0",
+        "chat-border": "#435548",
+        "link": "#B5D5B2",
+        "metric-surface": "#1B2520",
+    }
+    palette_css = ";".join(
+        f"--{name}:{value}" for name, value in dark_palette.items()
+    )
+    st.markdown(
+        f"<style>:root {{{palette_css};color-scheme:dark}}</style>",
+        unsafe_allow_html=True,
+    )
 
 
 # -----------------------------
