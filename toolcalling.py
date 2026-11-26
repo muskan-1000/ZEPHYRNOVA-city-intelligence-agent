@@ -1,0 +1,59 @@
+from dotenv import load_dotenv
+load_dotenv()
+from langchain_groq import ChatGroq
+from langchain.tools import tool
+from langchain_core.messages import  HumanMessage
+
+from rich import print
+
+#1 create a tool
+@tool
+def get_text_length(text:str) -> int:
+    """
+    returns the number of characters in a given text
+    """
+    return len(text)
+tools={
+    "get_text_length":get_text_length
+}
+
+llm=ChatGroq(
+    model="openai/gpt-oss-120b")
+
+#tool binding
+#llm_with_tool=llm.bind_tools([get_text_length])
+
+#result=llm_with_tool.invoke(" returns the number of characters in a given text:'hello how are you'")
+
+#if result.tool_calls:
+   #tool_call=result.#tool_calls[0]
+
+# tool_name=tool_call["name"]
+#tool_args=tool_call['args']
+
+#tool_result=get_text_length.invoke(tool_args)
+
+#final_response=llm_with_tool.invoke(f"the length of the text is {tool_result}")
+
+#print(final_response)
+
+#tool binding
+llm_with_tool=llm.bind_tools([get_text_length])
+
+message=[]
+prompt=input("you:")
+query=HumanMessage(prompt)
+message.append(query)
+
+result=llm_with_tool.invoke(message)
+
+message.append(result)
+
+if result.tool_calls:
+    tool_name=result.tool_calls[0]["name"]
+    tool_message=tools[tool_name].invoke(result.tool_calls[0])
+    message.append(tool_message)
+    print(message)
+
+    result=llm_with_tool.invoke(message)
+    print(result.content)
